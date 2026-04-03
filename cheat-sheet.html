@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>UK Sponsored Job — AI Prompt Cheat Sheet</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --blk:#0C0A09;
+  --choc1:#1C0D05;
+  --choc2:#3A1A08;
+  --choc3:#6B2D0E;
+  --org:#F97316;
+  --orgl:#FB923C;
+  --orgp:#FED7AA;
+  --cream:#FFF6EE;
+  --creamm:#F0DCC8;
+  --white:#FFFFFF;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{
+  font-family:'Outfit',sans-serif;
+  background:#F0EBE4;
+  color:var(--blk);
+  padding:32px 20px;
+}
+.sheet{background:#fff;}
+.screen-actions{
+  display:flex;gap:10px;justify-content:center;margin-bottom:28px;
+  flex-wrap:wrap;
+}
+.btn{
+  padding:10px 24px;border-radius:24px;border:none;
+  font-family:'Outfit',sans-serif;font-size:14px;font-weight:600;cursor:pointer;
+  transition:all .2s;
+}
+.btn-primary{background:var(--org);color:var(--blk);}
+.btn-primary:hover{background:var(--orgl);}
+.btn-secondary{background:transparent;color:var(--blk);border:2px solid var(--blk);}
+.btn-secondary:hover{background:rgba(12,10,9,.08);}
+
+/* ── A4 SHEET ── */
+.sheet{
+  width:210mm;max-width:100%;
+  margin:0 auto;
+  background:var(--white);
+  box-shadow:0 8px 40px rgba(0,0,0,.15);
+  border-radius:4px;
+  overflow:hidden;
+}
+
+/* Header */
+.sheet-header{
+  background:var(--blk);
+  padding:22px 28px 18px;
+  display:grid;
+  grid-template-columns:1fr auto;
+  gap:16px;
+  align-items:center;
+}
+.sh-left h1{
+  font-family:'DM Serif Display',serif;
+  font-size:22px;color:var(--white);
+  line-height:1.15;margin-bottom:5px;
+}
+.sh-left h1 span{color:var(--org);}
+.sh-left p{font-size:11px;color:rgba(255,255,255,.4);letter-spacing:.5px;}
+.sh-right{text-align:right;}
+.sh-right .big{
+  font-family:'DM Serif Display',serif;
+  font-size:44px;color:var(--org);line-height:1;display:block;
+}
+.sh-right small{font-size:10px;color:rgba(255,255,255,.35);text-transform:uppercase;letter-spacing:1.5px;}
+
+/* Orange bar */
+.bar{height:3px;background:linear-gradient(90deg,var(--org) 0%,var(--choc3) 50%,var(--org) 100%);}
+
+/* Grid */
+.grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  border-top:none;
+}
+.cell{
+  padding:14px 16px;
+  border-bottom:1px solid #EDE8E0;
+  border-right:1px solid #EDE8E0;
+}
+.cell:nth-child(even){border-right:none;}
+.cell-wide{
+  grid-column:1/-1;
+  padding:14px 16px;
+  border-bottom:1px solid #EDE8E0;
+}
+
+/* Step header */
+.cell-head{
+  display:flex;align-items:center;gap:8px;margin-bottom:8px;
+}
+.step-n{
+  width:24px;height:24px;border-radius:50%;
+  background:var(--blk);color:var(--white);
+  font-size:10px;font-weight:700;
+  display:flex;align-items:center;justify-content:center;
+  flex-shrink:0;
+}
+.cell-title{font-size:12px;font-weight:700;color:var(--blk);}
+.cell-sub{font-size:10px;color:#9CA3AF;margin-left:32px;margin-bottom:8px;}
+
+/* Prompt */
+.plabel{
+  font-size:9px;font-weight:700;letter-spacing:1.8px;
+  text-transform:uppercase;color:var(--org);margin-bottom:5px;
+}
+.pbox{
+  background:#FFF6EE;
+  border-left:3px solid var(--org);
+  border-radius:4px;
+  padding:8px 10px;
+  font-size:10.5px;
+  color:#2D1B0A;
+  line-height:1.6;
+  margin-bottom:6px;
+}
+.pbox em{color:var(--choc3);font-style:normal;font-weight:600;}
+.copy-btn{
+  display:inline-flex;align-items:center;gap:4px;
+  background:rgba(249,115,22,.08);
+  border:1px solid rgba(249,115,22,.3);
+  color:var(--org);font-size:9.5px;font-weight:600;
+  padding:3px 10px;border-radius:12px;cursor:pointer;
+  font-family:'Outfit',sans-serif;letter-spacing:.5px;
+}
+.copy-btn:hover{background:rgba(249,115,22,.18);}
+.copy-btn.ok{background:rgba(59,130,246,.1);border-color:rgba(59,130,246,.3);color:#3B82F6;}
+
+/* Hack */
+.hack{
+  background:#FEF3E2;border-left:3px solid var(--orgl);
+  border-radius:4px;padding:7px 9px;margin-top:7px;
+}
+.hack-lbl{font-size:8.5px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--org);margin-bottom:3px;}
+.hack p{font-size:10px;color:#7C2D12;line-height:1.55;}
+.hack strong{color:var(--blk);}
+
+/* Tips inside wide cell */
+.tip-row{display:flex;align-items:flex-start;gap:6px;font-size:10px;color:#4B2E1A;margin-bottom:5px;line-height:1.5;}
+.td{width:4px;height:4px;border-radius:50%;background:var(--org);flex-shrink:0;margin-top:5px;}
+.tip-row strong{color:var(--blk);}
+
+/* Three-col grid for step 7 */
+.three-col{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-top:6px;}
+
+/* Footer */
+.sheet-footer{
+  background:var(--blk);
+  padding:12px 28px;
+  display:flex;align-items:center;justify-content:space-between;
+}
+.sheet-footer p{font-size:10px;color:rgba(255,255,255,.3);}
+.sheet-footer .jai{font-size:11px;color:var(--org);font-weight:700;}
+
+/* Print */
+@media print{
+  body{background:white;padding:0;}
+  .screen-actions{display:none;}
+  .sheet{box-shadow:none;border-radius:0;width:100%;max-width:none;}
+  @page{size:A4;margin:0;}
+  .sheet{page-break-inside:avoid;}
+}
+</style>
+</head>
+<body>
+
+<div class="screen-actions">
+  <button class="btn btn-primary" onclick="window.print()">🖨 Print / Save as PDF</button>
+  <a href="index.html"><button class="btn btn-secondary">← Back to Slides</button></a>
+</div>
+
+<div class="sheet">
+
+  <!-- Header -->
+  <div class="sheet-header">
+    <div class="sh-left">
+      <h1>UK Sponsored Job<br><span>AI Prompt Cheat Sheet</span></h1>
+      <p>Copy prompts into ChatGPT · Replace items in [brackets] with your details</p>
+    </div>
+    <div class="sh-right">
+      <span class="big">8</span>
+      <small>Steps to<br>Sponsorship</small>
+    </div>
+  </div>
+  <div class="bar"></div>
+
+  <!-- Grid -->
+  <div class="grid">
+
+    <!-- Step 1 -->
+    <div class="cell">
+      <div class="cell-head"><span class="step-n">1</span><span class="cell-title">Understand Your Background</span></div>
+      <div class="cell-sub">Career Analysis — Run this first</div>
+      <div class="plabel">ChatGPT Prompt</div>
+      <div class="pbox" id="c1">You are a brutal, honest career coach with 30 years of UK job market experience.
+
+My background: <em>[degree, uni, work exp, skills, tools]</em>
+
+Task: Find 5 roles matching my existing qualifications — no extras needed. For each: success %, 3 matching skills, UK salary, top 3 companies hiring. Be direct. No fluff. Save as my career focus.</div>
+      <button class="copy-btn" onclick="cp(event,'c1')">Copy</button>
+    </div>
+
+    <!-- Step 2 -->
+    <div class="cell">
+      <div class="cell-head"><span class="step-n">2</span><span class="cell-title">ATS-Beating CV</span></div>
+      <div class="cell-sub">One CV per role · Jobscan.co free trial · Target 75%+</div>
+      <div class="plabel">ChatGPT Prompt</div>
+      <div class="pbox" id="c2">You are an expert UK CV writer and ATS specialist.
+
+Role: <em>[Job Role]</em> at <em>[Company]</em>
+JD: <em>[paste job description]</em>
+My CV: <em>[paste your CV]</em>
+
+Create an ATS-optimised UK CV: mirror JD keywords, quantify achievements, 3-line personal statement, 2 pages max. List every JD keyword used after.</div>
+      <button class="copy-btn" onclick="cp(event,'c2')">Copy</button>
+      <div class="hack"><div class="hack-lbl">Free Tool</div><p><strong>Jobscan.co</strong> — 7-day free trial. Run all 5 CVs in one week. 75%+ = ready to apply.</p></div>
+    </div>
+
+    <!-- Step 3 -->
+    <div class="cell">
+      <div class="cell-head"><span class="step-n">3</span><span class="cell-title">Find Target Companies</span></div>
+      <div class="cell-sub">Small &amp; medium companies sponsor faster with less competition</div>
+      <div class="plabel">ChatGPT Prompt</div>
+      <div class="pbox" id="c3">For the role of <em>[Job Role]</em>, find 15 small/medium UK companies (under 500 employees) and funded startups known to sponsor Skilled Worker visas.
+
+Table: Company | Industry | Size | Website | Career Page | LinkedIn | Hiring Manager Name
+
+Outside central London, no FTSE 100.</div>
+      <button class="copy-btn" onclick="cp(event,'c3')">Copy</button>
+      <div class="hack"><div class="hack-lbl">Key Resource</div><p>Search <strong>gov.uk "register of licensed sponsors"</strong> — any company listed can legally sponsor you.</p></div>
+    </div>
+
+    <!-- Step 4 -->
+    <div class="cell">
+      <div class="cell-head"><span class="step-n">4</span><span class="cell-title">Job Alert Agent</span></div>
+      <div class="cell-sub">Apply within 24hrs — be one of the first 20 applicants</div>
+      <div class="plabel">ChatGPT Prompt</div>
+      <div class="pbox" id="c4">Act as my daily job search agent.
+
+Companies: <em>[company list from Step 3]</em>
+Target roles: <em>[your 5 roles]</em>
+
+Search for new postings. Table: Title | Company | Link | Salary | Date | Sponsorship? Sort by newest. Mark under 48hrs as URGENT.</div>
+      <button class="copy-btn" onclick="cp(event,'c4')">Copy</button>
+      <div class="hack"><div class="hack-lbl">LinkedIn Hack</div><p>Search <strong>#hiringnow [role] UK</strong> to find active recruiter posts directly.</p></div>
+    </div>
+
+    <!-- Step 5 -->
+    <div class="cell">
+      <div class="cell-head"><span class="step-n">5</span><span class="cell-title">Network Before You Apply</span></div>
+      <div class="cell-sub">Message before applying · Referral = jackpot</div>
+      <div class="plabel">LinkedIn DM Prompt</div>
+      <div class="pbox" id="c5a">Draft a genuine LinkedIn message under 80 words to <em>[Name]</em> who works as <em>[Their Role]</em> at <em>[Company]</em>. I'm an Indian student in UK completing <em>[degree]</em> at <em>[Uni]</em>. Request 10-15 mins of informal guidance. Genuine, human, not salesy.</div>
+      <button class="copy-btn" onclick="cp(event,'c5a')">Copy DM</button>
+      <div class="plabel" style="margin-top:8px;">Cold Email Prompt</div>
+      <div class="pbox" id="c5b">Cold email under 150 words to <em>[Recruiter]</em> at <em>[Company]</em> for <em>[Role]</em>. Student visa, full-time from <em>[date]</em>, seeking sponsorship. Subject line + one specific company detail + clear call to action. Confident, warm.</div>
+      <button class="copy-btn" onclick="cp(event,'c5b')">Copy Email</button>
+    </div>
+
+    <!-- Step 6 -->
+    <div class="cell">
+      <div class="cell-head"><span class="step-n">6</span><span class="cell-title">Submit Application</span></div>
+      <div class="cell-sub">Use tailored CV · Fill every field · Track everything</div>
+      <div class="plabel">Pre-Submit Prompt</div>
+      <div class="pbox" id="c6">I'm submitting my application for <em>[Role]</em> at <em>[Company]</em>.
+
+Give me:
+1. A 5-point checklist to confirm the application is complete and strong
+2. One direct reminder that I am capable and ready for this
+
+I have Swaminarayan's blessings. Let's get this done.</div>
+      <button class="copy-btn" onclick="cp(event,'c6')">Copy</button>
+      <div class="hack"><div class="hack-lbl">Track It</div><p>Spreadsheet: <strong>Company | Role | Applied | ATS Score | Status | Follow-up Date.</strong> Review every Monday.</p></div>
+    </div>
+
+    <!-- Step 7 — wide -->
+    <div class="cell-wide">
+      <div class="cell-head"><span class="step-n">7</span><span class="cell-title">Practise Interviews &amp; Follow Up — ChatGPT is your interviewer. Practise until answers feel natural, not rehearsed. Use STAR method.</span></div>
+      <div class="three-col">
+        <div>
+          <div class="plabel">Mock Interviewer Prompt</div>
+          <div class="pbox" id="c7a">Act as a senior interviewer with 20 years hiring for <em>[Role]</em> in UK <em>[industry]</em>. Interview me now. One question at a time. After my answer: rating out of 10, direct feedback, ideal answer. No sugarcoating. Brief intro, then first question.</div>
+          <button class="copy-btn" onclick="cp(event,'c7a')">Copy</button>
+        </div>
+        <div>
+          <div class="plabel">Follow-Up Email Prompt</div>
+          <div class="pbox" id="c7b">Post-interview email for <em>[Role]</em> at <em>[Company]</em>. Interviewer: <em>[Name]</em>. We discussed: <em>[one specific topic]</em>. Under 100 words, subject line, thank + enthusiasm + reference conversation + confirm availability. Confident and warm.</div>
+          <button class="copy-btn" onclick="cp(event,'c7b')">Copy</button>
+        </div>
+        <div>
+          <div class="plabel">Interview Checklist</div>
+          <div class="tip-row"><span class="td"></span><div>Research company news &amp; values</div></div>
+          <div class="tip-row"><span class="td"></span><div>Prepare <strong>3 STAR-format stories</strong></div></div>
+          <div class="tip-row"><span class="td"></span><div>Know your salary expectation</div></div>
+          <div class="tip-row"><span class="td"></span><div>Prepare <strong>2–3 questions to ask them</strong></div></div>
+          <div class="tip-row"><span class="td"></span><div>Run one mock session the night before</div></div>
+          <div class="tip-row"><span class="td"></span><div>CV open in front of you during call</div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Step 8 -->
+    <div class="cell-wide" style="background:var(--blk);text-align:center;padding:18px 28px;border-bottom:none;">
+      <span style="font-size:22px;">🙏</span>
+      <p style="font-family:'DM Serif Display',serif;font-size:14px;color:var(--white);margin:6px 0 5px;">Step 8 — Once Successful, Give Thanks</p>
+      <p style="font-size:11px;color:rgba(255,246,238,.5);line-height:1.65;max-width:600px;margin:0 auto;">You did the work. You showed up. Remember to give thanks to <strong style="color:var(--orgp);">Lord Swaminarayan and Guruji Swamishree</strong> — for the strength and blessings that carried you through every challenge.</p>
+      <p style="color:var(--org);font-weight:700;font-size:13px;margin-top:8px;">Jai Swaminarayan 🙏</p>
+    </div>
+
+  </div>
+
+  <div class="sheet-footer">
+    <p>Land Your Sponsored Job in the UK · AI-Powered System · Free for All Students</p>
+    <span class="jai">Jai Swaminarayan 🙏</span>
+  </div>
+
+</div>
+
+<script>
+function cp(e,id){
+  e.stopPropagation();
+  var el=document.getElementById(id);
+  var t=el.innerText||el.textContent;
+  navigator.clipboard.writeText(t).then(function(){
+    var btn=e.target.closest('button');
+    var orig=btn.textContent;
+    btn.textContent='✓ Copied!';btn.classList.add('ok');
+    setTimeout(function(){btn.textContent=orig;btn.classList.remove('ok');},1800);
+  });
+}
+</script>
+</body>
+</html>

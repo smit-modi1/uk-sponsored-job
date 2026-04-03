@@ -1,0 +1,704 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Land Your Sponsored Job in the UK — AI System</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+html,body{width:100%;height:100%;overflow:hidden;font-family:'Outfit',sans-serif;}
+
+/* ── COLOUR TOKENS ── */
+:root{
+  --blk:   #0C0A09;
+  --choc1: #3A1A08;
+  --choc2: #6B2D0E;
+  --choc3: #9A4520;
+  --org:   #F97316;
+  --orgl:  #FB923C;
+  --orgp:  #FED7AA;
+  --wh:    #FFFFFF;
+  --off:   #FDF8F3;
+  --border:#F0E8DF;
+  --txt:   #1A0C05;
+  --txts:  #7C5038;
+  --txtm:  #4A2810;
+}
+
+/* ── SLIDESHOW WRAPPER ── */
+.deck{
+  width:100%;height:100%;
+  position:relative;overflow:hidden;
+  background:#fff;
+}
+
+/* ── SLIDES ── */
+.slide{
+  position:absolute;inset:0;
+  display:flex;flex-direction:column;
+  transform:translateX(100%);
+  transition:transform .65s cubic-bezier(.76,0,.24,1);
+  will-change:transform;overflow:hidden;
+}
+.slide.active{transform:translateX(0);}
+.slide.prev{transform:translateX(-100%);}
+
+/* ── HERO SLIDE ── */
+.slide-hero{background:#fff;}
+.hero-inner{
+  flex:1;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;
+  padding:48px 32px 20px;
+  position:relative;text-align:center;
+}
+.hero-bg-text{
+  position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);
+  font-family:'DM Serif Display',serif;
+  font-size:min(28vw,280px);font-weight:400;
+  color:rgba(249,115,22,.06);
+  white-space:nowrap;pointer-events:none;user-select:none;
+  letter-spacing:-4px;line-height:1;
+}
+.hero-badge{
+  display:inline-block;
+  border:1.5px solid rgba(249,115,22,.35);
+  color:var(--org);font-size:11px;font-weight:600;letter-spacing:2.5px;
+  text-transform:uppercase;padding:6px 18px;border-radius:20px;
+  margin-bottom:32px;position:relative;z-index:1;
+  background:rgba(249,115,22,.05);
+}
+.hero-title{
+  font-family:'DM Serif Display',serif;
+  font-size:clamp(36px,7vw,80px);
+  line-height:1.05;color:var(--txt);
+  position:relative;z-index:1;margin-bottom:20px;
+}
+.hero-title .org{color:var(--org);}
+.hero-title .choc{color:var(--choc1);}
+.hero-sub{
+  font-size:clamp(14px,2vw,18px);
+  color:var(--txts);max-width:560px;
+  line-height:1.7;margin-bottom:40px;
+  position:relative;z-index:1;
+}
+.hero-pills{
+  display:flex;flex-wrap:wrap;gap:10px;justify-content:center;
+  position:relative;z-index:1;margin-bottom:20px;
+}
+.pill{
+  background:var(--off);
+  border:1.5px solid var(--border);
+  color:var(--txtm);font-size:13px;font-weight:500;
+  padding:8px 18px;border-radius:30px;
+}
+.pill .n{color:var(--org);font-weight:700;}
+.start-btn{
+  margin-top:8px;position:relative;z-index:1;
+  background:var(--org);color:#fff;
+  border:none;padding:14px 36px;border-radius:40px;
+  font-family:'Outfit',sans-serif;font-size:15px;font-weight:700;
+  cursor:pointer;letter-spacing:.5px;
+  transition:background .2s,transform .2s;
+  box-shadow:0 4px 20px rgba(249,115,22,.3);
+}
+.start-btn:hover{background:var(--orgl);transform:translateY(-2px);}
+
+.hero-strip{
+  height:4px;
+  background:linear-gradient(90deg,var(--choc1) 0%,var(--org) 40%,var(--choc2) 70%,var(--org) 100%);
+}
+
+/* ── STEP SLIDES ── */
+.slide-step{background:#fff;}
+.step-layout{
+  flex:1;display:grid;
+  grid-template-columns:1fr 1fr;min-height:0;
+}
+
+/* Left panel — warm off-white with chocolate accent */
+.step-left{
+  background:var(--off);
+  display:flex;flex-direction:column;justify-content:center;
+  padding:48px 40px 48px 48px;
+  position:relative;overflow:hidden;
+  border-right:1.5px solid var(--border);
+}
+.step-bg-num{
+  position:absolute;right:-20px;bottom:-40px;
+  font-family:'DM Serif Display',serif;
+  font-size:260px;line-height:1;
+  color:rgba(249,115,22,.06);
+  pointer-events:none;user-select:none;
+}
+.step-tag{
+  font-size:10px;font-weight:700;letter-spacing:2.5px;
+  text-transform:uppercase;color:var(--org);
+  margin-bottom:16px;display:flex;align-items:center;gap:8px;
+}
+.step-tag::before{content:'';display:block;width:24px;height:2px;background:var(--org);}
+.step-num-badge{
+  font-family:'DM Serif Display',serif;
+  font-size:clamp(48px,6vw,72px);color:var(--org);
+  line-height:1;margin-bottom:12px;
+}
+.step-title{
+  font-family:'DM Serif Display',serif;
+  font-size:clamp(22px,3.2vw,38px);
+  color:var(--txt);line-height:1.2;margin-bottom:12px;
+}
+.step-tagline{
+  font-size:13px;color:var(--txts);
+  font-style:italic;margin-bottom:28px;
+}
+.step-desc{
+  font-size:14px;color:var(--txtm);
+  line-height:1.75;margin-bottom:24px;max-width:380px;
+}
+.tips{display:flex;flex-direction:column;gap:10px;}
+.tip{
+  display:flex;align-items:flex-start;gap:10px;
+  font-size:13px;color:var(--txts);line-height:1.6;
+}
+.tip-dot{
+  width:5px;height:5px;border-radius:50%;
+  background:var(--org);flex-shrink:0;margin-top:7px;
+}
+.tip strong{color:var(--txt);}
+
+/* Right panel */
+.step-right{
+  background:#fff;
+  display:flex;flex-direction:column;
+  padding:44px 44px 44px 40px;
+  overflow-y:auto;gap:16px;
+}
+.step-right::-webkit-scrollbar{width:4px;}
+.step-right::-webkit-scrollbar-track{background:transparent;}
+.step-right::-webkit-scrollbar-thumb{background:var(--border);border-radius:2px;}
+
+.prompt-section{display:flex;flex-direction:column;gap:10px;}
+.prompt-label{
+  font-size:9.5px;font-weight:700;letter-spacing:2px;
+  text-transform:uppercase;color:var(--org);
+  display:flex;align-items:center;gap:6px;
+}
+.prompt-label::after{content:'';flex:1;height:1px;background:rgba(249,115,22,.2);}
+
+.prompt-box{
+  background:var(--off);
+  border:1px solid var(--border);
+  border-left:3px solid var(--org);
+  border-radius:10px;padding:16px 18px;
+  font-size:12.5px;color:var(--txt);
+  line-height:1.75;white-space:pre-wrap;flex:1;
+  font-family:'Outfit',sans-serif;
+}
+.prompt-box .ph{color:var(--choc2);font-style:italic;}
+
+.copy-btn{
+  align-self:flex-start;
+  display:inline-flex;align-items:center;gap:6px;
+  background:rgba(249,115,22,.08);
+  border:1.5px solid rgba(249,115,22,.3);
+  color:var(--org);font-size:11px;font-weight:600;
+  padding:6px 16px;border-radius:20px;cursor:pointer;
+  transition:all .2s;font-family:'Outfit',sans-serif;letter-spacing:.5px;
+}
+.copy-btn:hover{background:var(--org);color:#fff;}
+.copy-btn.ok{background:rgba(22,163,74,.1);border-color:rgba(22,163,74,.35);color:#16A34A;}
+
+.hack-box{
+  background:#FEF3E2;
+  border:1px solid #FCD9A8;
+  border-left:3px solid var(--orgl);
+  border-radius:10px;padding:14px 16px;
+}
+.hack-label{
+  font-size:9px;font-weight:700;letter-spacing:2px;
+  text-transform:uppercase;color:var(--choc2);margin-bottom:6px;
+}
+.hack-text{font-size:12.5px;color:var(--choc1);line-height:1.65;}
+.hack-text strong{color:var(--txt);}
+
+/* ── BLESSING SLIDE ── */
+.slide-bless{background:var(--choc1);}
+.bless-inner{
+  flex:1;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;
+  padding:48px 32px;text-align:center;
+  position:relative;overflow:hidden;
+}
+.bless-bg{
+  position:absolute;inset:0;
+  background:radial-gradient(ellipse at 50% 60%,rgba(249,115,22,.15) 0%,transparent 65%);
+  pointer-events:none;
+}
+.bless-icon{font-size:52px;margin-bottom:24px;}
+.bless-title{
+  font-family:'DM Serif Display',serif;
+  font-size:clamp(28px,5vw,52px);
+  color:#FFF6EE;margin-bottom:20px;line-height:1.2;
+}
+.bless-title span{color:var(--org);}
+.bless-body{
+  font-size:clamp(14px,1.8vw,17px);
+  color:rgba(255,246,238,.7);
+  max-width:580px;line-height:1.8;margin-bottom:24px;
+}
+.bless-body strong{color:var(--orgp);}
+.bless-jai{font-family:'DM Serif Display',serif;font-size:20px;color:var(--org);}
+.cheat-link{
+  display:inline-flex;align-items:center;gap:8px;margin-top:24px;
+  background:var(--org);color:#fff;
+  text-decoration:none;font-size:14px;font-weight:700;
+  padding:12px 28px;border-radius:30px;
+  transition:background .2s,transform .2s;
+}
+.cheat-link:hover{background:var(--orgl);transform:translateY(-2px);}
+
+/* ── NAV BAR ── */
+.nav{
+  height:68px;background:#fff;
+  border-top:1.5px solid var(--border);
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 28px;flex-shrink:0;position:relative;z-index:10;
+}
+.nav-left{display:flex;align-items:center;gap:4px;}
+.dot{
+  width:7px;height:7px;border-radius:50%;
+  background:var(--border);
+  transition:all .3s;cursor:pointer;border:none;padding:0;
+}
+.dot.act{background:var(--org);width:22px;border-radius:4px;}
+.nav-center{font-size:12px;color:var(--txts);font-weight:500;letter-spacing:.5px;}
+.nav-center span{color:var(--org);font-weight:700;}
+.nav-right{display:flex;align-items:center;gap:8px;}
+.arrow{
+  width:40px;height:40px;border-radius:50%;
+  background:var(--off);border:1.5px solid var(--border);
+  color:var(--txt);cursor:pointer;
+  display:flex;align-items:center;justify-content:center;
+  transition:all .2s;font-size:18px;line-height:1;font-family:sans-serif;
+}
+.arrow:hover{background:var(--org);color:#fff;border-color:var(--org);}
+.arrow:disabled{opacity:.3;cursor:not-allowed;}
+.arrow:disabled:hover{background:var(--off);color:var(--txt);border-color:var(--border);}
+
+/* ── PROGRESS BAR ── */
+.progress{height:3px;background:var(--border);flex-shrink:0;position:relative;z-index:10;}
+.progress-fill{height:100%;background:var(--org);transition:width .5s ease;border-radius:0 2px 2px 0;}
+
+/* ── MOBILE ── */
+@media(max-width:768px){
+  .step-layout{grid-template-columns:1fr;overflow-y:auto;}
+  .step-left{padding:32px 24px 24px;border-right:none;border-bottom:1.5px solid var(--border);}
+  .step-bg-num{font-size:180px;}
+  .step-right{padding:24px;overflow-y:visible;}
+  .step-title{font-size:clamp(20px,5vw,30px);}
+  .hero-inner{padding:32px 20px 16px;}
+}
+</style>
+</head>
+<body>
+
+<div class="deck" id="deck">
+  <div class="progress"><div class="progress-fill" id="prog"></div></div>
+
+  <!-- ─── SLIDE 0: HERO ─── -->
+  <div class="slide slide-hero active" data-idx="0">
+    <div class="hero-inner">
+      <div class="hero-bg-text">UK</div>
+      <div class="hero-badge">Free Seminar · AI Job Search System</div>
+      <h1 class="hero-title">
+        Land Your<br>
+        <span class="org">Sponsored Job</span><br>
+        <span class="choc">in the UK</span>
+      </h1>
+      <p class="hero-sub">A practical step-by-step system for Indian students — using free AI tools to beat ATS, find companies, network smart, and secure your Skilled Worker visa sponsorship.</p>
+      <div class="hero-pills">
+        <div class="pill"><span class="n">8</span> Clear Steps</div>
+        <div class="pill"><span class="n">10+</span> AI Prompts</div>
+        <div class="pill"><span class="n">100%</span> Free Tools</div>
+        <div class="pill"><span class="n">0</span> Extra Qualifications</div>
+      </div>
+      <button class="start-btn" onclick="goTo(1)">Begin Your Journey →</button>
+    </div>
+    <div class="hero-strip"></div>
+  </div>
+
+  <!-- ─── SLIDE 1: STEP 1 ─── -->
+  <div class="slide slide-step" data-idx="1">
+    <div class="step-layout">
+      <div class="step-left">
+        <div class="step-tag">Step One</div>
+        <div class="step-num-badge">01</div>
+        <h2 class="step-title">Understand Your Background</h2>
+        <p class="step-tagline">Know what you have before you ask for more</p>
+        <p class="step-desc">Before sending a single application, get brutal clarity on where you stand. Most students apply randomly and hear nothing. This one prompt gives you a career north star that guides every other step.</p>
+        <div class="tips">
+          <div class="tip"><span class="tip-dot"></span><div>List your degree, university, any part-time work, tools, and software you use. <strong>Retail or hospitality counts</strong> — it shows real-world skills.</div></div>
+          <div class="tip"><span class="tip-dot"></span><div>Experience from India before your UK move is <strong>valid</strong>. Include it — especially if relevant to your target industry.</div></div>
+          <div class="tip"><span class="tip-dot"></span><div><strong>Save ChatGPT's output</strong> in a note. These 5 roles become your filter for every step that follows.</div></div>
+        </div>
+        <div class="step-bg-num">01</div>
+      </div>
+      <div class="step-right">
+        <div class="prompt-section">
+          <div class="prompt-label">ChatGPT Prompt — Career Analysis</div>
+          <div class="prompt-box" id="p1">You are a brutal, honest career coach with 30 years of experience specialising in the UK job market.
+
+My background: <span class="ph">[paste your degree, university, work experience, skills, tools, software you know]</span>
+
+Your task:
+1. Analyse my full profile honestly
+2. Identify exactly 5 job roles that match my existing qualifications — no extra courses or skills needed to apply right now
+3. For each role give me: success probability %, 3 matching skills I already have, average UK salary, and top 3 companies actively hiring
+4. Be direct. No fluff. No sugarcoating.
+
+Save this as my career focus. Every suggestion going forward should align with these 5 roles only.</div>
+          <button class="copy-btn" onclick="cp(event,'p1')">Copy Prompt</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ─── SLIDE 2: STEP 2 ─── -->
+  <div class="slide slide-step" data-idx="2">
+    <div class="step-layout">
+      <div class="step-left">
+        <div class="step-tag">Step Two</div>
+        <div class="step-num-badge">02</div>
+        <h2 class="step-title">Build an ATS-Beating CV</h2>
+        <p class="step-tagline">Pass the robot before you reach the human</p>
+        <p class="step-desc">90% of CVs are rejected before a human ever reads them. Applicant Tracking Systems scan for exact keyword matches. If your CV doesn't mirror the job description — you're invisible.</p>
+        <div class="tips">
+          <div class="tip"><span class="tip-dot"></span><div>Go to <strong>Jobscan.co</strong> — free 7-day trial. Upload CV + paste JD. Aim for <strong>75%+ match score</strong>.</div></div>
+          <div class="tip"><span class="tip-dot"></span><div>Create <strong>5 CV versions</strong> — one per target role. Save each one labelled clearly.</div></div>
+          <div class="tip"><span class="tip-dot"></span><div>UK CV rules: 2 pages max, no photo, no DOB, start with a 3-line personal statement tailored to the role.</div></div>
+        </div>
+        <div class="step-bg-num">02</div>
+      </div>
+      <div class="step-right">
+        <div class="prompt-section">
+          <div class="prompt-label">ChatGPT Prompt — CV Optimisation</div>
+          <div class="prompt-box" id="p2">You are an expert UK CV writer and ATS specialist.
+
+I am applying for: <span class="ph">[Job Role]</span> at <span class="ph">[Company Name]</span>
+
+Job description: <span class="ph">[paste the full job description here]</span>
+
+My current CV: <span class="ph">[paste your CV text here]</span>
+
+Create an ATS-optimised UK-format CV that:
+- Mirrors exact keywords from the JD naturally throughout
+- Quantifies achievements with numbers wherever possible
+- Includes a 3-line personal statement tailored to this specific role
+- Is 2 pages maximum, clean professional layout
+
+After the CV, list every JD keyword used and where you placed it.</div>
+          <button class="copy-btn" onclick="cp(event,'p2')">Copy Prompt</button>
+        </div>
+        <div class="hack-box">
+          <div class="hack-label">Free Tool · Jobscan.co</div>
+          <p class="hack-text">7-day free trial — run all 5 CVs in one week. Screenshot each score. <strong>75%+ = ready to submit.</strong> This single step can double your call-back rate.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ─── SLIDE 3: STEP 3 ─── -->
+  <div class="slide slide-step" data-idx="3">
+    <div class="step-layout">
+      <div class="step-left">
+        <div class="step-tag">Step Three</div>
+        <div class="step-num-badge">03</div>
+        <h2 class="step-title">Find the Right Companies</h2>
+        <p class="step-tagline">Small companies sponsor fast, big names don't</p>
+        <p class="step-desc">Everyone applies to Google, Deloitte, NHS. Those roles get 2,000+ applications. The smart play: target small and medium companies with far less competition that sponsor regularly.</p>
+        <div class="tips">
+          <div class="tip"><span class="tip-dot"></span><div>Search gov.uk for <strong>"register of licensed sponsors"</strong> — any company on this list can legally sponsor you. This is your bible.</div></div>
+          <div class="tip"><span class="tip-dot"></span><div>On LinkedIn: filter Company Size <strong>51–200</strong>, Industry: your field, Location: UK, then tick "Actively hiring."</div></div>
+          <div class="tip"><span class="tip-dot"></span><div>Funded startups are the best targets — growth pressure, investor money, and they sponsor faster than established firms.</div></div>
+        </div>
+        <div class="step-bg-num">03</div>
+      </div>
+      <div class="step-right">
+        <div class="prompt-section">
+          <div class="prompt-label">ChatGPT Prompt — Company Research</div>
+          <div class="prompt-box" id="p3">For the role of <span class="ph">[Job Role]</span>, find 15 small and medium-sized UK companies (under 500 employees) and funded startups that:
+- Are actively hiring or recently funded
+- Are listed on the UK Skilled Worker visa sponsor register, or known to sponsor
+
+Create a table with:
+Company Name | Industry | Est. Size | Website | Career Page URL | LinkedIn Page | Likely Recruiter or Hiring Manager Name (from LinkedIn)
+
+Prioritise companies outside central London to reduce competition. No FTSE 100 or household name brands.</div>
+          <button class="copy-btn" onclick="cp(event,'p3')">Copy Prompt</button>
+        </div>
+        <div class="hack-box">
+          <div class="hack-label">Company Size Guide</div>
+          <p class="hack-text"><strong>Small:</strong> under 200 employees · <strong>Medium:</strong> 200–500 · <strong>Startup:</strong> funded, under 5 years old. All three are your sweet spot.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ─── SLIDE 4: STEP 4 ─── -->
+  <div class="slide slide-step" data-idx="4">
+    <div class="step-layout">
+      <div class="step-left">
+        <div class="step-tag">Step Four</div>
+        <div class="step-num-badge">04</div>
+        <h2 class="step-title">Set Up Your Job Alert Agent</h2>
+        <p class="step-tagline">Let AI hunt while you study or work</p>
+        <p class="step-desc">The best jobs get filled within 48–72 hours. Being one of the first 20 applicants versus number 847 makes a massive difference. Set up automated monitoring — never miss a live opportunity again.</p>
+        <div class="tips">
+          <div class="tip"><span class="tip-dot"></span><div>Set daily job alerts on <strong>LinkedIn, Indeed, and Otta.com</strong> for each of your 5 roles. Turn on phone notifications.</div></div>
+          <div class="tip"><span class="tip-dot"></span><div>Apply within <strong>24 hours</strong> of a job going live — early applications are weighted more heavily by ATS systems.</div></div>
+        </div>
+        <div class="step-bg-num">04</div>
+      </div>
+      <div class="step-right">
+        <div class="prompt-section">
+          <div class="prompt-label">ChatGPT Prompt — Daily Alert Agent</div>
+          <div class="prompt-box" id="p4">Act as my daily job search agent.
+
+My target companies: <span class="ph">[paste your company list from Step 3]</span>
+
+My target roles: <span class="ph">[list your 5 roles from Step 1]</span>
+
+Search through these companies' career pages and LinkedIn for new job postings matching my target roles.
+
+For each match found, create a table:
+Job Title | Company | Direct Link | Salary (if shown) | Date Posted | Sponsorship? (Yes/No/Not stated)
+
+Sort by most recently posted. Mark anything posted within 48 hours as URGENT.</div>
+          <button class="copy-btn" onclick="cp(event,'p4')">Copy Prompt</button>
+        </div>
+        <div class="hack-box">
+          <div class="hack-label">LinkedIn Hashtag Hack</div>
+          <p class="hack-text">Search <strong>#hiringDataAnalyst</strong> or <strong>#hiringnow software engineer UK</strong> in LinkedIn's search bar. Posts from real recruiters actively hiring — not job board bots. Replace with your role.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ─── SLIDE 5: STEP 5 ─── -->
+  <div class="slide slide-step" data-idx="5">
+    <div class="step-layout">
+      <div class="step-left">
+        <div class="step-tag">Step Five</div>
+        <div class="step-num-badge">05</div>
+        <h2 class="step-title">Network Before You Apply</h2>
+        <p class="step-tagline">One referral can 10x your chances instantly</p>
+        <p class="step-desc">Most people apply first, then hope. Winners flip this completely. Message someone at the company before applying. A 15-minute conversation can get you referred before the role is even publicly posted.</p>
+        <div class="tips">
+          <div class="tip"><span class="tip-dot"></span><div>Target two types: <strong>(1) Recruiters</strong> at the company, <strong>(2) People already in your target role</strong> — they can refer you internally.</div></div>
+          <div class="tip"><span class="tip-dot"></span><div>After the call: thank-you note within 24 hours. If positive — <strong>ask directly for a referral</strong>. This is the jackpot.</div></div>
+          <div class="tip"><span class="tip-dot"></span><div>Worst outcome = silence. Same as not messaging. The upside is enormous. Send the message.</div></div>
+        </div>
+        <div class="step-bg-num">05</div>
+      </div>
+      <div class="step-right">
+        <div class="prompt-section">
+          <div class="prompt-label">Prompt 1 — LinkedIn DM to Peer</div>
+          <div class="prompt-box" id="p5a">Draft a genuine, warm LinkedIn message under 80 words to <span class="ph">[Name]</span> who works as <span class="ph">[Their Role]</span> at <span class="ph">[Company]</span>.
+
+I am an Indian student in the UK completing my <span class="ph">[degree]</span> at <span class="ph">[University]</span>, actively building my career in <span class="ph">[field]</span>. I found their profile while researching the company.
+
+Goal: 10-15 minutes of informal guidance. Genuine and human — not salesy. No flattery. Honest curiosity and respect for their journey.</div>
+          <button class="copy-btn" onclick="cp(event,'p5a')">Copy DM Prompt</button>
+        </div>
+        <div class="prompt-section">
+          <div class="prompt-label">Prompt 2 — Cold Email to Recruiter</div>
+          <div class="prompt-box" id="p5b">Draft a professional cold email under 150 words to <span class="ph">[Recruiter Name]</span>, Recruiter at <span class="ph">[Company]</span> for <span class="ph">[Role]</span>.
+
+I am in the UK on a student visa, available full-time from <span class="ph">[graduation date]</span>, actively seeking a Skilled Worker sponsored role. Include subject line, one specific company detail, clear call to action. Confident, warm, professional. No desperation.</div>
+          <button class="copy-btn" onclick="cp(event,'p5b')">Copy Email Prompt</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ─── SLIDE 6: STEP 6 ─── -->
+  <div class="slide slide-step" data-idx="6">
+    <div class="step-layout">
+      <div class="step-left">
+        <div class="step-tag">Step Six</div>
+        <div class="step-num-badge">06</div>
+        <h2 class="step-title">Submit the Application</h2>
+        <p class="step-tagline">Fill every field. No shortcuts. This is your destiny.</p>
+        <p class="step-desc">UK applications are detailed — long forms, behavioural questions, cover letters, multiple uploads. It feels tedious. Do it anyway. An incomplete application is an automatic rejection.</p>
+        <div class="tips">
+          <div class="tip"><span class="tip-dot"></span><div>Always fill optional questions — recruiters notice blank fields. It signals low effort.</div></div>
+          <div class="tip"><span class="tip-dot"></span><div>Track everything: Company | Role | Applied Date | Status | Follow-up Date. Review every Monday.</div></div>
+          <div class="tip"><span class="tip-dot"></span><div><strong>Quality beats quantity.</strong> 20 tailored applications outperform 200 generic ones. Every time.</div></div>
+        </div>
+        <div class="step-bg-num">06</div>
+      </div>
+      <div class="step-right">
+        <div class="prompt-section">
+          <div class="prompt-label">Motivational Prompt — Pre-Submit Checklist</div>
+          <div class="prompt-box" id="p6">I am about to submit my application for <span class="ph">[Role]</span> at <span class="ph">[Company]</span>.
+
+Give me:
+1. A 5-point checklist to confirm my application is complete and strong before I hit submit
+2. One direct, powerful reminder that I am capable and ready for this opportunity
+
+I have worked hard. I have Swaminarayan's blessings. Let's get this done.</div>
+          <button class="copy-btn" onclick="cp(event,'p6')">Copy Prompt</button>
+        </div>
+        <div class="hack-box">
+          <div class="hack-label">Application Tracker Template</div>
+          <p class="hack-text">Create a simple Google Sheet: <strong>Company | Role | Date Applied | ATS Score | Status | Follow-up Date | Notes.</strong> This keeps you organised and shows recruiters you are serious when they ask for updates.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ─── SLIDE 7: STEP 7 ─── -->
+  <div class="slide slide-step" data-idx="7">
+    <div class="step-layout">
+      <div class="step-left">
+        <div class="step-tag">Step Seven</div>
+        <div class="step-num-badge">07</div>
+        <h2 class="step-title">Practise Interviews with AI</h2>
+        <p class="step-tagline">Practise until it feels natural, not rehearsed</p>
+        <p class="step-desc">Most people fail interviews not because they are unqualified, but because they haven't practised enough. ChatGPT is your personal interviewer — available 24/7, brutally honest, and free.</p>
+        <div class="tips">
+          <div class="tip"><span class="tip-dot"></span><div>Run at least <strong>3 full mock interview sessions</strong> before the real thing. Record yourself — you'll notice filler words and pace.</div></div>
+          <div class="tip"><span class="tip-dot"></span><div>Use <strong>STAR method</strong> for behavioural questions: Situation, Task, Action, Result. UK interviewers expect this.</div></div>
+          <div class="tip"><span class="tip-dot"></span><div>Research the company's recent news and mention one specific thing in the interview. Signals genuine interest.</div></div>
+        </div>
+        <div class="step-bg-num">07</div>
+      </div>
+      <div class="step-right">
+        <div class="prompt-section">
+          <div class="prompt-label">Prompt 1 — AI Mock Interviewer</div>
+          <div class="prompt-box" id="p7a">Act as a senior interviewer with 20 years of experience hiring for <span class="ph">[Role]</span> in UK <span class="ph">[industry]</span>. You have interviewed hundreds of candidates.
+
+Rules: Ask ONE question at a time. Wait for my answer. Then give: honest rating out of 10, direct feedback, and the ideal answer you would want to hear. No sugarcoating.
+
+Brief 2-sentence intro as the interviewer, then ask your first question.</div>
+          <button class="copy-btn" onclick="cp(event,'p7a')">Copy Interview Prompt</button>
+        </div>
+        <div class="prompt-section">
+          <div class="prompt-label">Prompt 2 — Post-Interview Follow-Up</div>
+          <div class="prompt-box" id="p7b">Draft a post-interview follow-up email for <span class="ph">[Role]</span> at <span class="ph">[Company]</span>. Interviewer: <span class="ph">[Name]</span>. We discussed: <span class="ph">[one specific topic from the interview]</span>.
+
+Under 100 words. Include subject line. Thank them, reaffirm enthusiasm, reference our conversation, confirm availability. Confident and warm.</div>
+          <button class="copy-btn" onclick="cp(event,'p7b')">Copy Follow-Up Prompt</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ─── SLIDE 8: BLESSING ─── -->
+  <div class="slide slide-bless" data-idx="8">
+    <div class="bless-inner">
+      <div class="bless-bg"></div>
+      <div class="bless-icon">🙏</div>
+      <h2 class="bless-title">Step 08 — <span>Give Thanks</span></h2>
+      <p class="bless-body">
+        You did the work. You showed up every day. You applied, networked, practised, and persisted through every rejection and every moment of doubt.<br><br>
+        When that offer letter arrives — pause. Feel the weight of what you have achieved. Then give your deepest thanks to <strong>Lord Swaminarayan and Guruji Swamishree</strong> — for the strength, clarity, patience, and blessings that carried you when it was hardest.
+      </p>
+      <p class="bless-jai">Jai Swaminarayan 🙏</p>
+      <a class="cheat-link" href="cheat-sheet.html" target="_blank">View Prompt Cheat Sheet →</a>
+    </div>
+    <div class="hero-strip"></div>
+  </div>
+
+  <!-- ─── NAV BAR ─── -->
+  <div class="nav">
+    <div class="nav-left" id="dots"></div>
+    <div class="nav-center">
+      Slide <span id="cur">1</span> / <span id="tot">10</span>
+    </div>
+    <div class="nav-right">
+      <button class="arrow" id="prev" onclick="go(-1)" disabled>&#8592;</button>
+      <button class="arrow" id="next" onclick="go(1)">&#8594;</button>
+    </div>
+  </div>
+</div>
+
+<script>
+var slides=document.querySelectorAll('.slide');
+var cur=0,tot=slides.length;
+var prog=document.getElementById('prog');
+var dotsEl=document.getElementById('dots');
+var curEl=document.getElementById('cur');
+var totEl=document.getElementById('tot');
+var prevBtn=document.getElementById('prev');
+var nextBtn=document.getElementById('next');
+totEl.textContent=tot;
+
+// Build dots
+for(var i=0;i<tot;i++){
+  var d=document.createElement('button');
+  d.className='dot'+(i===0?' act':'');
+  d.setAttribute('data-i',i);
+  d.onclick=(function(idx){return function(){goTo(idx);};})(i);
+  dotsEl.appendChild(d);
+}
+
+function goTo(idx){
+  if(idx<0||idx>=tot)return;
+  slides[cur].classList.remove('active');
+  slides[cur].classList.add('prev');
+  setTimeout((function(c){return function(){slides[c].classList.remove('prev');};})(cur),700);
+  cur=idx;
+  slides[cur].classList.add('active');
+  update();
+}
+function go(d){goTo(cur+d);}
+function update(){
+  curEl.textContent=cur+1;
+  prog.style.width=((cur/(tot-1))*100)+'%';
+  prevBtn.disabled=cur===0;
+  nextBtn.disabled=cur===tot-1;
+  document.querySelectorAll('.dot').forEach(function(d,i){
+    d.classList.toggle('act',i===cur);
+  });
+}
+document.addEventListener('keydown',function(e){
+  if(e.key==='ArrowRight'||e.key==='ArrowDown')go(1);
+  if(e.key==='ArrowLeft'||e.key==='ArrowUp')go(-1);
+});
+// Touch/swipe
+var tx=0;
+document.addEventListener('touchstart',function(e){tx=e.touches[0].clientX;},{passive:true});
+document.addEventListener('touchend',function(e){
+  var dx=e.changedTouches[0].clientX-tx;
+  if(Math.abs(dx)>50){dx<0?go(1):go(-1);}
+},{passive:true});
+update();
+
+function cp(e,id){
+  e.stopPropagation();
+  var el=document.getElementById(id);
+  var t=el.innerText||el.textContent;
+  navigator.clipboard.writeText(t).then(function(){
+    var btn=e.target.closest('button');
+    var orig=btn.textContent;
+    btn.textContent='✓ Copied!';
+    btn.classList.add('ok');
+    setTimeout(function(){btn.textContent=orig;btn.classList.remove('ok');},2000);
+  });
+}
+function goTo(idx){
+  if(idx<0||idx>=tot)return;
+  if(idx===cur)return;
+  slides[cur].classList.remove('active');
+  slides[cur].classList.add('prev');
+  var old=cur;
+  setTimeout((function(c){return function(){slides[c].classList.remove('prev');};})(old),700);
+  cur=idx;
+  slides[cur].classList.add('active');
+  update();
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,11 @@
+{
+  "version": 2,
+  "name": "uk-sponsored-job-guide",
+  "builds": [
+    { "src": "*.html", "use": "@vercel/static" },
+    { "src": "*.pdf", "use": "@vercel/static" }
+  ],
+  "routes": [
+    { "src": "/(.*)", "dest": "/$1" }
+  ]
+}
